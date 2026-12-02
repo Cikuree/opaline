@@ -1,7 +1,7 @@
 name = "SURVIE DE HMAR"
 description = "surve de hmar frr"
-thumbnail = "ender_eye"
-widgets = ["server"]
+thumbnail = "totem_of_undying"
+widgets = ["server", "news"]
 
 [server]
 host = "home-server"
