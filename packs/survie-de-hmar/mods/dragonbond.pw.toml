@@ -1,0 +1,13 @@
+name = "dragonbond"
+filename = "dragonbond-1.21.1-1.3.0.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/9840/890/dragonbond-1.21.1-1.3.0.jar"
+hash-format = "sha512"
+hash = "09b23789b89a0190fa826ac3cb7be70330c23462f0f1e9b52c122742e52ade4818b2567f47fcb52192036f91cb5881080e84c11c4b952b32a4ba6b4a258d1bf7"
+
+[update]
+[update.curseforge]
+file-id = 9840890
+project-id = 1793037

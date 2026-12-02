@@ -1,0 +1,13 @@
+name = "handson_delight-neoforge"
+filename = "handson_delight-neoforge-1.21.1-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/9519/376/handson_delight-neoforge-1.21.1-1.0.0.jar"
+hash-format = "sha512"
+hash = "ec3ada003d8b7b7e817812c7da0e9e8444e0db60338b8cb27ee8ed7d564c07914fb9845fac2b309b915bcd391234291c9cbe5b31f747e1786b9a5438e77837f3"
+
+[update]
+[update.curseforge]
+file-id = 9519376
+project-id = 1790221

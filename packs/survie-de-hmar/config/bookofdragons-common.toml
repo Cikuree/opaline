@@ -24,3 +24,43 @@
 	# Default: 1.0
 	# Range: 0.0 ~ 1.0
 	strangerReaction = 1.0
+
+#What happens to a tamed dragon at low health.
+[tames]
+	#A tamed dragon collapses at low health and recovers, instead of dying.
+	#Off: a tamed dragon dies like any other creature
+	incapacitation = true
+
+#How Living Wind's wind works on dragons, when Living Wind is installed.
+[livingwind]
+	#Living Wind's wind works on dragons and their attacks
+	enabled = true
+	#The Living Wind strength from which the wind works whole; a weaker wind works less
+	# Default: 1.15
+	# Range: 0.1 ~ 3.0
+	fullStrength = 1.15
+	#How much less a weaker wind works: 0 works every wind whole, 2 works a wind at half
+	#the full strength at a quarter, higher softens light winds more
+	# Default: 2.0
+	# Range: 0.0 ~ 5.0
+	taper = 2.0
+	#How much the wind carries a flying dragon off its line
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	flight = 1.0
+	#How much the wind turns and leans a flying dragon as it is drawn
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	lean = 1.0
+	#How much the wind sways tails and necks hanging loose
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	sway = 1.0
+	#How much the wind flutters open wing membranes
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	membranes = 1.0
+	#How much the wind carries breath, its particles and shots
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	attacks = 1.0

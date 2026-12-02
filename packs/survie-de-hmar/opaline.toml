@@ -1,6 +1,6 @@
 name = "SURVIE DE HMAR"
-description = "survie de hmar frr"
-thumbnail = "totem_of_undying"
+description = "surve de hmar frr"
+thumbnail = "ender_eye"
 widgets = ["server"]
 
 [server]

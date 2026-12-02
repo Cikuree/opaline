@@ -1,0 +1,13 @@
+name = "diegesis-neoforge"
+filename = "diegesis-neoforge-1.21.1-1.0.0-beta.4.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/9534/233/diegesis-neoforge-1.21.1-1.0.0-beta.4.jar"
+hash-format = "sha512"
+hash = "9cdf064bea810372ff115d16cb266a78c46e523f661dc31249ab88f7834d7b5f128bd12d7b55f256b12f95dead52ac05240ce60f09d469382f1b87cfe10a1d21"
+
+[update]
+[update.curseforge]
+file-id = 9534233
+project-id = 1790227
