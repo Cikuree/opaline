@@ -64,6 +64,7 @@ export const skinRead = (path) => call('skin_read', { path });
 export const skinImport = (name, model, pngBase64) => call('skin_import', { name, model, pngBase64 });
 export const skinApply = (id) => call('skin_apply', { id });
 export const skinRename = (id, name) => call('skin_rename', { id, name });
+export const skinSetModel = (id, model) => call('skin_set_model', { id, model });
 export const skinDelete = (id) => call('skin_delete', { id });
 export const capesList = () => call('capes_list');
 export const capeSet = (id) => call('cape_set', { id });

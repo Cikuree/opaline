@@ -945,6 +945,24 @@ async fn skin_rename(state: State<'_, S>, id: String, name: String) -> CmdResult
     state.blocking(move |r| skins::Wardrobe::new(r.skins()).rename(&id, &name)).await
 }
 
+/// Change les bras d'un skin ; s'il est appliqué au compte, il est renvoyé à Mojang avec le nouveau modèle d'abord
+/// (en cas d'échec, rien n'est modifié).
+#[tauri::command]
+async fn skin_set_model(state: State<'_, S>, id: String, model: String) -> CmdResult<()> {
+    let s = state.inner().clone();
+    state
+        .blocking(move |r| {
+            let w = skins::Wardrobe::new(r.skins());
+            let model = skins::parse_model(&model)?;
+            if w.is_active(&id) {
+                let (_, png) = w.get(&id)?;
+                skins::apply_skin(&auth::http_client()?, &s.0.svc.skins, &s.token()?, model, &png)?;
+            }
+            w.set_model(&id, model)
+        })
+        .await
+}
+
 #[tauri::command]
 async fn skin_delete(state: State<'_, S>, id: String) -> CmdResult<()> {
     state.blocking(move |r| skins::Wardrobe::new(r.skins()).delete(&id)).await
@@ -1125,6 +1143,7 @@ pub fn run_with(svc: Services) {
             skin_read,
             skin_apply,
             skin_rename,
+            skin_set_model,
             skin_delete,
             capes_list,
             cape_set,

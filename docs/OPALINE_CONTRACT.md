@@ -134,6 +134,7 @@ Les commandes `extra_mod_*`, `extra_pack_*`, `modrinth_add`, `pack_uninstall`, `
 | `skin_import` | `{name, model, pngBase64}` | `SkinView` (PNG 64×64 ou 64×32 validé) |
 | `skin_apply` | `{id}` | – (API officielle `POST /minecraft/profile/skins`) |
 | `skin_rename` | `{id, name}` | – |
+| `skin_set_model` | `{id, model: "classic" \| "slim"}` | – : change les bras ; si ce skin est appliqué au compte, il est d'abord renvoyé à Mojang avec le nouveau modèle (échec : rien n'est modifié) |
 | `skin_delete` | `{id}` | – |
 | `capes_list` | – | `[{id, alias, active, url}]` |
 | `cape_set` | `{id: string \| null}` | – |

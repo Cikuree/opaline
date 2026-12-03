@@ -227,6 +227,20 @@ impl Wardrobe {
         self.save(&i)
     }
 
+    /// Change le modèle de bras (`classic` / `slim`) d'un skin de la garde-robe.
+    pub fn set_model(&self, id: &str, model: &str) -> Result<()> {
+        let model = parse_model(model)?;
+        let _g = locked();
+        let mut i = self.index();
+        i.skins.iter_mut().find(|s| s.id == id).context("skin inconnu")?.model = model.into();
+        self.save(&i)
+    }
+
+    /// Le skin `id` est-il celui appliqué au compte ?
+    pub fn is_active(&self, id: &str) -> bool {
+        self.index().active.as_deref() == Some(id)
+    }
+
     pub fn delete(&self, id: &str) -> Result<()> {
         let _g = locked();
         let mut i = self.index();
@@ -428,6 +442,10 @@ mod tests {
         assert_eq!(l.len(), 2);
         assert_eq!(l.iter().filter(|s| s.active).count(), 1);
         w.rename(&v.id, "Autre").unwrap();
+        w.set_model(&v.id, "classic").unwrap();
+        assert_eq!(w.list().iter().find(|s| s.id == v.id).unwrap().model, "classic");
+        assert!(w.set_model(&v.id, "weird").is_err() && w.set_model("0000000000000000", "slim").is_err());
+        assert!(!w.is_active(&v.id));
         assert!(w.rename("../x", "a").is_err() && w.delete("0000000000000000").is_err());
         w.delete(&v.id).unwrap();
         assert_eq!(w.list().len(), 1);

@@ -185,6 +185,7 @@ export async function invoke(cmd, a = {}) {
     case 'skin_import': { const s = { id: 's' + Date.now(), name: a.name, model: a.model, active: false, dataUrl: 'data:image/png;base64,' + a.pngBase64 }; skins.push(s); return s; }
     case 'skin_apply': skins.forEach((s) => (s.active = s.id === a.id)); return null;
     case 'skin_rename': skins.find((s) => s.id === a.id).name = a.name; return null;
+    case 'skin_set_model': skins.find((s) => s.id === a.id).model = a.model; return null;
     case 'skin_delete': skins = skins.filter((s) => s.id !== a.id); return null;
     case 'capes_list': return structuredClone(capes);
     case 'cape_set': capes.forEach((c) => (c.active = c.id === a.id)); return null;

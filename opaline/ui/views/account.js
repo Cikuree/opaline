@@ -43,7 +43,7 @@ function renderSkins() {
     return `<article class="card sk" data-id="${esc(k.id)}">${k.active ? '<span class="pill sk-b">Actif</span>' : ''}
      <div class="skp" data-skin="${esc(k.id)}"></div>
      <input class="skn" value="${n}" aria-label="Nom du skin ${n}" maxlength="24">
-     <span class="tag">Bras ${k.model === 'slim' ? 'fins' : 'classiques'}</span>
+     <div class="seg sm" role="radiogroup" aria-label="Bras de ${n}">${[['classic', 'Classiques'], ['slim', 'Fins']].map(([m, l]) => `<button role="radio" aria-checked="${k.model === m}" data-a="model" data-m="${m}">${l}</button>`).join('')}</div>
      ${confirmDel === k.id ? `<p class="xs" role="alert">Supprimer « ${n} » ?</p><div class="acts2"><button class="btn sm" data-a="no">Annuler</button><button class="btn sm danger" data-a="yes">Confirmer</button></div>`
       : `<div class="acts2"><button class="btn sm primary" data-a="apply" ${k.active ? 'disabled' : ''}>Appliquer</button><button class="btn sm" data-a="ren">Renommer</button><button class="btn sm" data-a="del" ${k.active ? 'disabled' : ''} aria-label="Supprimer ${n}">Supprimer</button></div>`}</article>`;
   }).join('');
@@ -185,6 +185,10 @@ export function initAccount() {
     const k = skins.find((x) => x.id === card.dataset.id), a = ab.dataset.a;
     try {
       if (a === 'apply') { await api.skinApply(k.id); toast('Skin appliqué'); await loadWardrobe(); }
+      else if (a === 'model') {
+        if (ab.dataset.m === k.model) return;
+        await api.skinSetModel(k.id, ab.dataset.m); toast(k.active ? 'Bras modifiés et appliqués au compte' : 'Bras modifiés'); await loadWardrobe();
+      }
       else if (a === 'ren') { const i = $('.skn', card); i.focus(); i.select(); }
       else if (a === 'del') { confirmDel = k.id; renderSkins(); $('#skinCards [data-a=no]').focus(); }
       else if (a === 'no') { confirmDel = null; renderSkins(); }
