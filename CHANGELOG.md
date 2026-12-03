@@ -1,5 +1,13 @@
 # Changelog
 
+## Opaline 0.6.14
+- Compte : le skin s'affiche en 3D ; clique et glisse pour tourner autour (flèches du clavier, double-clic pour revenir de face).
+- Garde-robe : à l'import, le skin choisi s'affiche en 3D à la place du nom du fichier.
+- Garde-robe : chaque skin a un choix « Classiques / Fins » pour les bras, même après l'import (le skin porté est mis à jour sur le compte).
+- Compte : la pastille « Session active » en haut de la page est retirée.
+- Les fenêtres de confirmation et la visionneuse de captures utilisent les boîtes de dialogue du système : focus et touche Échap plus fiables.
+- Recherche de mods et de shaders : Entrée ne lance plus la recherche pendant une saisie au clavier japonais, chinois ou coréen.
+
 ## Opaline 0.6.13
 - Mes mods : un mod ajouté est copié tout de suite dans le dossier mods du pack (avant : seulement au lancement du jeu).
 
