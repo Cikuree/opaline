@@ -1526,6 +1526,22 @@ file = "config/zipline.json"
 hash = "91ed15c2784fe68d2758ab21cf769fd4ff52c0c823e098b38464adce6362ae6b"
 
 [[files]]
+file = "mods/GeneticEditor-NeoForge-0.6.2.jar"
+hash = "fdc202003470f30c110226c080cdd8268a3bbd62051d30fbe94ff3b62fb193bc"
+
+[[files]]
+file = "mods/berksforge-1.0.0.jar"
+hash = "90418ae1ce89c5152cf1e8055a03d8ca20e3b06bdf5d481c3e1789672e46f471"
+
+[[files]]
+file = "mods/fairtaming-1.0.1.jar"
+hash = "4507caf598caee8caf885ef550dfa0321eadb04d22efe2fcdb370105ce8abd59"
+
+[[files]]
+file = "mods/morealbinos-1.0.8.jar"
+hash = "41751d24fd387e3bd8a9421e72a9154fffdbfb39b66ac09e5874ff2242cfeb24"
+
+[[files]]
 file = "options.txt"
 hash = "22d226d17615e4ec585859bf2c06d80dc4ea281a58c25b32fb3b21d31e6e3a96"
 
