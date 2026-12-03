@@ -35,13 +35,12 @@ export function openMenu(id, x, y, from) {
 export function askUninstall(id, from) {
   const p = state.packs.find((x) => x.id === id); if (!p) return;
   const m = busyMsg(); if (m) return toast(m);
-  dlgPack = id; dlgFrom = from; $('#dlgT').textContent = `Désinstaller ${p.name} ?`; $('#uninst').hidden = false; $('#uninstNo').focus();
+  dlgPack = id; dlgFrom = from; $('#dlgT').textContent = `Désinstaller ${p.name} ?`; $('#uninst').showModal();
 }
 
+let dlgRefocus = true;
 function closeDialog(refocus = true) {
-  $('#uninst').hidden = true;
-  if (refocus) back(dlgFrom, dlgPack)?.focus();
-  dlgPack = null;
+  dlgRefocus = refocus; $('#uninst').close();
 }
 
 async function doUninstall() {
@@ -75,12 +74,13 @@ export function initPackMenu() {
   const dlg = $('#uninst');
   $('#uninstOk').addEventListener('click', doUninstall);
   $('#uninstNo').addEventListener('click', () => closeDialog());
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) closeDialog(); });
-  dlg.addEventListener('keydown', (e) => {
-    if (e.key === 'Tab') { const a = [$('#uninstNo'), $('#uninstOk')], i = a.indexOf(document.activeElement); e.preventDefault(); a[(i + 1) % 2].focus(); }
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    if (!dlg.hidden) closeDialog(); else if (!menu.hidden) closeMenu();
-  });
+  // Fermeture (boutons, Échap, clic hors de la boîte) : le menu d'origine a disparu, on rend le focus à la ligne du pack
+  dlg.addEventListener('close', () => { if (dlgRefocus) back(dlgFrom, dlgPack)?.focus(); dlgRefocus = true; dlgPack = null; });
+  if (!('closedBy' in HTMLDialogElement.prototype)) { // clic hors de la boîte là où closedby="any" n'existe pas encore
+    const outside = (e) => { const r = dlg.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+    let pressedOutside = false;
+    dlg.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
+    dlg.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e)) closeDialog(); });
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) closeMenu(); });
 }

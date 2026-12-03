@@ -40,15 +40,15 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="pkmenu" id="tabMenu" role="menu" aria-label="Options de l’onglet" hidden><button role="menuitem" data-m="open">Ouvrir le dossier</button><button role="menuitem" data-m="add">Ajouter un fichier…</button></div>
   <div class="pkmenu" id="pkMenu" role="menu" aria-label="Options du pack" hidden><button role="menuitem" data-a="open">Ouvrir le dossier</button><button role="menuitem" data-a="repair">Vérifier et réparer</button><hr role="separator"><button role="menuitem" data-a="del" class="danger">Désinstaller…</button></div>
-  <div class="pkdlg" id="launcherDlg" hidden><div class="card" role="alertdialog" aria-modal="true" aria-labelledby="lcT">
+  <dialog class="pkdlg card" id="launcherDlg" aria-labelledby="lcT">
     <h2 id="lcT">Le Launcher Minecraft est ouvert</h2>
     <p class="small mute" style="margin-top:6px">Opaline doit le fermer pour préparer le profil du pack. Ton jeu en cours, s’il y en a un, n’est jamais fermé.</p>
-    <div class="row" style="justify-content:flex-end;gap:8px;margin-top:16px"><button class="btn sm" id="lcNo">Annuler</button><button class="btn sm primary" id="lcOk">Fermer et jouer</button></div></div></div>
-  <div class="pkdlg" id="uninst" hidden><div class="card" role="alertdialog" aria-modal="true" aria-labelledby="dlgT">
+    <div class="row" style="justify-content:flex-end;gap:8px;margin-top:16px"><button class="btn sm" id="lcNo" autofocus>Annuler</button><button class="btn sm primary" id="lcOk">Fermer et jouer</button></div></dialog>
+  <dialog class="pkdlg card" id="uninst" closedby="any" aria-labelledby="dlgT">
     <h2 id="dlgT"></h2>
     <p class="small mute">Le pack est retiré de cet ordinateur ; il repasse dans « À installer ».</p>
     <ul class="small" style="margin:10px 0 0 18px;line-height:1.7"><li>Tes mondes et tes captures d’écran sont <b>sauvegardés automatiquement</b> (copie conservée « Avant désinstallation », restaurable).</li><li><b>Supprimés</b> : les mods, tes mods perso, les réglages, les cartes et waypoints (<code>journeymap/</code>, <code>xaero*</code>), les schematics, et les resource packs et shaders ajoutés à la main.</li><li>Les autres packs et les sauvegardes ne sont pas touchés.</li></ul>
-    <div class="row" style="justify-content:flex-end;gap:8px;margin-top:16px"><button class="btn sm" id="uninstNo">Annuler</button><button class="btn sm danger" id="uninstOk">Désinstaller</button></div></div></div>
+    <div class="row" style="justify-content:flex-end;gap:8px;margin-top:16px"><button class="btn sm" id="uninstNo" autofocus>Annuler</button><button class="btn sm danger" id="uninstOk">Désinstaller</button></div></dialog>
 
   <header class="titlebar" id="titlebar" data-tauri-drag-region>
     <div class="tt" data-tauri-drag-region><svg class="logo-svg" width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-o"/></svg>Opaline</div>
@@ -311,7 +311,7 @@
         <div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn sm primary" id="cpGo">Copier</button><span class="small mute" id="cpMsg" role="status"></span></div>
       </article>
     </div>
-    <div class="lightbox" id="shotLb" hidden><button class="lbx" id="lbClose" aria-label="Fermer">×</button><button class="lbn" data-d="-1" aria-label="Précédente">‹</button><img id="lbImg" alt=""><button class="lbn" data-d="1" aria-label="Suivante">›</button><div class="lbbar"><span class="small" id="lbName"></span><button class="btn sm" id="lbCopy"><svg class="i" style="width:16px;height:16px"><use href="#i-copy"/></svg>Copier l’image</button></div></div>
+    <dialog class="lightbox" id="shotLb" aria-labelledby="lbName"><button class="lbx" id="lbClose" aria-label="Fermer" autofocus>×</button><button class="lbn" data-d="-1" aria-label="Précédente">‹</button><img id="lbImg" alt=""><button class="lbn" data-d="1" aria-label="Suivante">›</button><div class="lbbar"><span class="small" id="lbName"></span><button class="btn sm" id="lbCopy"><svg class="i" style="width:16px;height:16px"><use href="#i-copy"/></svg>Copier l’image</button></div></dialog>
   </section>
 
   <section class="view" id="v-history" aria-labelledby="hT">
@@ -341,7 +341,7 @@
 
   <div class="prog" id="prog" role="status"><svg class="i" style="color:var(--coral2)"><use href="#i-down"/></svg>
     <div style="min-width:0"><b id="progT" class="small">Téléchargement</b><div class="xs mute" id="progS"></div></div>
-    <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="track" aria-label="Progression"><i id="bar"></i></div><b id="pct" style="width:44px;text-align:right;font-variant-numeric:tabular-nums">0 %</b></div>
+    <progress class="track" id="track" max="100" value="0" aria-label="Progression"></progress><b id="pct" style="width:44px;text-align:right;font-variant-numeric:tabular-nums">0 %</b></div>
 </div>
 <script type="module" src="app.js"></script>
 </body>

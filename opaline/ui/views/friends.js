@@ -16,7 +16,7 @@ export function renderMe() {
 
 export function renderFriends() {
   if (!hasWidget(current(), 'server')) { // pack sans serveur : pas d'amis
-    $('#online').innerHTML = '<p class="xs mute tx" style="padding:6px 0">Pas de serveur pour ce pack.</p>'; $('#offline').innerHTML = ''; $('#onCount').textContent = 0;
+    $('#online').innerHTML = '<p class="xs mute tx" style="padding:6px 0">Pas de serveur pour ce pack.</p>'; $('#offline').replaceChildren(); $('#onCount').textContent = 0;
     return;
   }
   // Pas soi-même : même UUID ou même pseudo que le joueur affiché.

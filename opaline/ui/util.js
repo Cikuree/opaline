@@ -58,7 +58,7 @@ export function setProgress(on, title = '', sub = '', pct = 0) {
   const p = $('#prog'); p.classList.toggle('on', on); if (!on) return;
   $('#progT').textContent = title; $('#progS').textContent = sub;
   const v = Math.round(Math.min(100, Math.max(0, pct)));
-  $('#bar').style.width = v + '%'; $('#pct').textContent = v + ' %'; $('#track').setAttribute('aria-valuenow', v);
+  $('#track').value = v; $('#pct').textContent = v + ' %';
 }
 
 export const setSw = (el, v) => el.setAttribute('aria-checked', v);

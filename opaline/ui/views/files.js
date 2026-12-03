@@ -66,9 +66,9 @@ async function renderLog() {
 
 function openShot(i) {
   shotAt = (i + shots.length) % shots.length; const f = shots[shotAt];
-  $('#lbImg').src = f.url; $('#lbName').textContent = f.name; $('#shotLb').hidden = false; $('#lbClose').focus();
+  $('#lbImg').src = f.url; $('#lbName').textContent = f.name; if (!$('#shotLb').open) $('#shotLb').showModal();
 }
-const closeShot = () => { $('#shotLb').hidden = true; shotAt = -1; };
+const closeShot = () => $('#shotLb').close();
 const SIDE = { client: 'Client', server: 'Serveur' };
 
 export async function renderFiles() {
@@ -121,10 +121,10 @@ export function initFiles() {
   const shSearch = async () => {
     const p = current(), q = $('#shQ').value.trim(); if (!p || !q) return;
     $('#shBox').innerHTML = '<p class="mute small" style="margin-top:10px">Recherche…</p>';
-    try { const hits = await api.shaderSearch(p.id, q); $('#shBox').innerHTML = hits.length ? hitsHtml(hits) : '<p class="mute small" style="margin-top:10px">Aucun shader compatible avec ce pack.</p>'; } catch (e) { $('#shBox').innerHTML = ''; toast(api.errMsg(e)); }
+    try { const hits = await api.shaderSearch(p.id, q); $('#shBox').innerHTML = hits.length ? hitsHtml(hits) : '<p class="mute small" style="margin-top:10px">Aucun shader compatible avec ce pack.</p>'; } catch (e) { $('#shBox').replaceChildren(); toast(api.errMsg(e)); }
   };
   $('#shGo').addEventListener('click', shSearch);
-  $('#shQ').addEventListener('keydown', (e) => { if (e.key === 'Enter') shSearch(); });
+  $('#shQ').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) shSearch(); });
   $('#shZip').addEventListener('click', () => $('#packsFile').click());
   $('#shBox').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-add]'); if (!b) return;
@@ -175,9 +175,9 @@ export function initFiles() {
     if (e.target === e.currentTarget || e.target.closest('#lbClose')) return closeShot();
     const n = e.target.closest('[data-d]'); if (n) openShot(shotAt + Number(n.dataset.d));
   });
-  document.addEventListener('keydown', (e) => {
-    if ($('#shotLb').hidden) return;
-    if (e.key === 'Escape') closeShot(); else if (e.key === 'ArrowLeft') openShot(shotAt - 1); else if (e.key === 'ArrowRight') openShot(shotAt + 1);
+  $('#shotLb').addEventListener('close', () => { shotAt = -1; });
+  $('#shotLb').addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') openShot(shotAt - 1); else if (e.key === 'ArrowRight') openShot(shotAt + 1);
   });
   $('#lbCopy').addEventListener('click', async () => {
     try {

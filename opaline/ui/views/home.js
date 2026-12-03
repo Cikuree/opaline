@@ -219,14 +219,13 @@ export function initHome() {
   $('#btnUpd').addEventListener('click', () => { const p = current(); if (p) startInstall(p.id); });
   $('#btnPlay').addEventListener('click', () => { const p = current(); if (p) doPlay(p); });
   // Launcher Minecraft ouvert (mode officiel) : confirmation avant de le fermer ; jamais proposé si une partie tourne (le backend refuse).
-  $('#lcNo').addEventListener('click', () => { $('#launcherDlg').hidden = true; $('#btnPlay').focus(); });
+  $('#lcNo').addEventListener('click', () => $('#launcherDlg').close());
   $('#lcOk').addEventListener('click', async () => {
-    const p = current(); $('#launcherDlg').hidden = true; if (!p) return;
+    const p = current(); $('#launcherDlg').close(); if (!p) return;
     toast('Fermeture du Launcher Minecraft…');
     try { await api.officialCloseLauncher(); } catch (e) { return toast(api.errMsg(e)); }
     doPlay(p, true);
   });
-  $('#launcherDlg').addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#lcNo').click(); });
   // Mise à jour disponible : JOUER met d'abord le pack à jour (mod du serveur compris), puis lance le jeu
   let playAfter = null;
   on('installed', (id) => { const q = state.packs.find((x) => x.id === id); if (id === playAfter && q) { playAfter = null; doPlay(q); } });
@@ -235,7 +234,7 @@ export function initHome() {
     if ($('#btnPlay').dataset.st === 'upd') { playAfter = p.id; toast('Mise à jour du pack avant de jouer…'); return startInstall(p.id); }
     try {
       const r = await api.play(p.id);
-      if (!r.started && r.reason === 'officialLauncherOpen' && !retried) { $('#launcherDlg').hidden = false; $('#lcNo').focus(); return; }
+      if (!r.started && r.reason === 'officialLauncherOpen' && !retried) { $('#launcherDlg').showModal(); return; }
       if (!r.started) return toast(r.reason === 'officialLauncherOpen' ? 'Le Launcher Minecraft ne s’est pas fermé : ferme-le toi-même.' : r.reason || 'Le jeu n’a pas pu démarrer.');
       if (r.serverListed) listed.add(p.id); else listed.delete(p.id);
       if (r.via === 'official') return toast(r.message || 'Profil prêt dans le Launcher Minecraft : clique sur Jouer'); // pas de processus à suivre : jamais « en jeu »

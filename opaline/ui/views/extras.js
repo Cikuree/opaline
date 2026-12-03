@@ -63,7 +63,7 @@ async function search() {
   try {
     const hits = await api.modrinthSearch(p.id, q);
     $('#mrBox').innerHTML = hits.length ? hitsHtml(hits) : '<p class="mute small" style="margin-top:10px">Aucun résultat compatible avec ce pack.</p>';
-  } catch (e) { $('#mrBox').innerHTML = ''; toast(api.errMsg(e)); }
+  } catch (e) { $('#mrBox').replaceChildren(); toast(api.errMsg(e)); }
 }
 
 let onShadersChanged = () => {};
@@ -83,7 +83,7 @@ export function initExtras(refreshShaders = () => {}) {
   // Application Tauri : la fenêtre intercepte le glisser-déposer et fournit des chemins (HTML5 ne reçoit rien).
   api.listen('tauri://drag-drop', (d) => { drop.classList.remove('on'); if ($('#v-files').classList.contains('on') && d?.paths?.length) addPaths(d.paths); });
   $('#mrGo').addEventListener('click', search);
-  $('#mrQ').addEventListener('keydown', (e) => { if (e.key === 'Enter') search(); });
+  $('#mrQ').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) search(); });
   $('#mrBox').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-add]'); if (!b) return;
     const p = current(); b.disabled = true; b.textContent = 'Ajout…';
