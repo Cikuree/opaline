@@ -1538,6 +1538,14 @@ file = "mods/fairtaming-1.0.1.jar"
 hash = "4507caf598caee8caf885ef550dfa0321eadb04d22efe2fcdb370105ce8abd59"
 
 [[files]]
+file = "mods/ftb-essentials-neoforge-2101.1.10.jar"
+hash = "a61de1b883ec9d6d652276f453e8e60b18bd315fef8c62f21d6545260d526587"
+
+[[files]]
+file = "mods/ftb-library-neoforge-2101.1.40.jar"
+hash = "d97d8ae91b5049406f1bac5634ecbceafe7ff0f00e850047792deef4aec05d50"
+
+[[files]]
 file = "mods/morealbinos-1.0.8.jar"
 hash = "41751d24fd387e3bd8a9421e72a9154fffdbfb39b66ac09e5874ff2242cfeb24"
 
