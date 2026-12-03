@@ -2,6 +2,7 @@ import * as api from '../api.js';
 import { state, emit, who, official } from '../state.js';
 import { MOJANG_PENDING, SKIN_LOCKED } from '../data.js';
 import { renderPlaytime } from './playtime.js';
+import { skinViewer } from './skin3d.js';
 import { $, $$, esc, toast, copy, headHtml, hydrateHeads, LS } from '../util.js';
 
 export async function refreshAuth() {
@@ -23,12 +24,18 @@ function skinCanvas(dataUrl, slim, scale) {
   };
   img.src = dataUrl; return c;
 }
+// Aperçu 3D (repli 2D si WebGL est indisponible).
+function showSkin(host, dataUrl, slim, name, scale) {
+  const v = skinViewer(host);
+  if (v) return v.set(dataUrl, slim, name);
+  host.replaceChildren(...(dataUrl ? [skinCanvas(dataUrl, slim, scale)] : []));
+}
 function capeCanvas(url) {
   const c = document.createElement('canvas'); c.width = 10; c.height = 16; c.className = 'capeimg'; c.style.cssText = 'width:20px;height:32px;border-radius:4px;border:1px solid var(--line)'; c.setAttribute('aria-hidden', 'true');
   const img = new Image(); img.onload = () => { const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(img, 1, 1, 10, 16, 0, 0, 10, 16); }; img.src = url; return c;
 }
 
-let skins = [], capes = [], confirmDel = null, pending = null, impModel = 'classic';
+let skins = [], capes = [], confirmDel = null, pending = null, pendingUrl = null, impModel = 'classic';
 
 function renderSkins() {
   $('#skinCards').innerHTML = skins.map((k) => {
@@ -42,7 +49,7 @@ function renderSkins() {
   }).join('');
   skins.forEach((k) => $(`[data-skin="${CSS.escape(k.id)}"]`)?.append(skinCanvas(k.dataUrl, k.model === 'slim', 4)));
   const a = skins.find((k) => k.active);
-  $('#fullSkin').replaceChildren(...(a ? [skinCanvas(a.dataUrl, a.model === 'slim', 7)] : []));
+  showSkin($('#fullSkin'), a?.dataUrl, a?.model === 'slim', a?.name, 7);
 }
 function renderCapes() {
   const none = !capes.some((c) => c.active);
@@ -58,7 +65,7 @@ async function loadWardrobe() {
 
 // Mode officiel : pas de jeton, donc ni cape ni changement de skin ; le skin du pseudo saisi est affiché (lecture seule).
 async function renderOfficial(pr) {
-  $('#accSessionT').textContent = 'Launcher Minecraft'; $('#accPill').textContent = 'Via le Launcher Minecraft';
+  $('#accPill').textContent = 'Via le Launcher Minecraft';
   $('#accName').textContent = pr?.name || 'Pseudo non renseigné'; $('#accUuid').textContent = pr?.uuid || '—';
   $('#accAvatar').innerHTML = pr ? headHtml(pr.name, pr.uuid, 56) : ''; hydrateHeads($('#accAvatar'));
   $('#btnLogout').hidden = true; $('#btnLoginAcc').hidden = false; $('#accPseudo').hidden = false; $('#accMcName').value = pr?.name || '';
@@ -67,7 +74,7 @@ async function renderOfficial(pr) {
    ${state.auth.mojangPending ? `<li class="row"><span class="mute">Mojang</span><span style="color:var(--warn);font-weight:700">${esc(MOJANG_PENDING)}</span></li>` : ''}`;
   let skin = null;
   if (pr) { try { skin = await api.identitySkin(); } catch { /* skin indisponible : aperçu vide */ } }
-  $('#fullSkin').replaceChildren(...(skin ? [skinCanvas(skin.dataUrl, skin.model === 'slim', 7)] : []));
+  showSkin($('#fullSkin'), skin?.dataUrl, skin?.model === 'slim', pr?.name, 7);
 }
 
 export async function renderAccount() {
@@ -75,7 +82,7 @@ export async function renderAccount() {
   const pr = who();
   if (official()) return renderOfficial(pr);
   if (!pr) return;
-  $('#accSessionT').textContent = 'Session active'; $('#accPill').textContent = 'Connecté avec Microsoft';
+  $('#accPill').textContent = 'Connecté avec Microsoft';
   $('#btnLogout').hidden = false; $('#btnLoginAcc').hidden = true; $('#accPseudo').hidden = true;
   $('#capeCard').hidden = false; $('#wardrobe').hidden = false; $('#wrOff').hidden = true;
   $('#accName').textContent = pr.name; $('#accUuid').textContent = pr.uuid;
@@ -86,17 +93,22 @@ export async function renderAccount() {
   await loadWardrobe();
 }
 
+// Aperçu du skin choisi, à la place du nom du fichier.
+function impPreview(url) {
+  pendingUrl = url; $('#impPrev').hidden = !url;
+  if (url) showSkin($('#impPrev'), url, impModel === 'slim', 'Skin à importer', 5);
+}
 function skinFile(f) {
   if (!f) return;
-  if (f.type !== 'image/png') { $('#dropMsg').textContent = 'Format refusé : PNG uniquement.'; return toast('Fichier refusé : PNG requis'); }
+  const refuse = (msg, t) => { pending = null; impPreview(null); $('#dropMsg').textContent = msg; toast(t); };
+  if (f.type !== 'image/png') return refuse('Format refusé : PNG uniquement.', 'Fichier refusé : PNG requis');
   // data: et pas blob: : la CSP de l'application n'autorise pas blob: pour les images (le chargement échouait en silence)
   const im = new Image();
   im.onload = () => {
-    const ok = im.width === 64 && (im.height === 64 || im.height === 32);
-    $('#dropMsg').textContent = ok ? `${f.name} · ${im.width}×${im.height} valide` : `${f.name} : ${im.width}×${im.height}, 64×64 requis`;
-    pending = ok ? f : null; toast(ok ? 'Skin prêt à importer' : 'Dimensions invalides');
+    if (!(im.width === 64 && (im.height === 64 || im.height === 32))) return refuse(`Image de ${im.width}×${im.height} : 64×64 requis.`, 'Dimensions invalides');
+    pending = f; impPreview(im.src); $('#dropMsg').textContent = 'Glisse un autre PNG pour changer'; toast('Skin prêt à importer');
   };
-  im.onerror = () => { pending = null; $('#dropMsg').textContent = 'Image illisible.'; toast('Image illisible'); };
+  im.onerror = () => refuse('Image illisible.', 'Image illisible');
   b64(f).then((d) => { im.src = 'data:image/png;base64,' + d; }, im.onerror);
 }
 const b64 = (f) => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = ko; r.readAsDataURL(f); });
@@ -185,7 +197,7 @@ export function initAccount() {
     try { await api.skinRename(k.id, name); toast('Skin renommé'); } catch (er) { toast(api.errMsg(er)); }
     loadWardrobe();
   });
-  $('#model').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; impModel = b.dataset.m; $$('#model button').forEach((x) => x.setAttribute('aria-checked', x === b)); });
+  $('#model').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; impModel = b.dataset.m; $$('#model button').forEach((x) => x.setAttribute('aria-checked', x === b)); if (pendingUrl) impPreview(pendingUrl); });
   $('#skinFile').addEventListener('change', (e) => skinFile(e.target.files[0]));
   const dz = $('#drop');
   ['dragenter', 'dragover'].forEach((n) => dz.addEventListener(n, (e) => { e.preventDefault(); dz.classList.add('over'); }));
@@ -209,7 +221,7 @@ export function initAccount() {
     if (!pending) return toast('Choisis d’abord un PNG 64×64 valide');
     try {
       await api.skinImport(pending.name.replace(/\.png$/i, '').slice(0, 24) || 'Skin importé', impModel, await b64(pending));
-      pending = null; $('#dropMsg').textContent = 'ou clique pour parcourir'; $('#skinFile').value = ''; toast('Skin importé dans la garde-robe'); loadWardrobe();
+      pending = null; impPreview(null); $('#dropMsg').textContent = 'ou clique pour parcourir'; $('#skinFile').value = ''; toast('Skin importé dans la garde-robe'); loadWardrobe();
     } catch (er) { toast(api.errMsg(er)); }
   });
 }

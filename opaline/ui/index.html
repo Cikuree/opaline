@@ -172,10 +172,10 @@
   </section>
 
   <section class="view" id="v-account" aria-labelledby="accT">
-    <div class="bar"><h1 id="accT">Compte</h1><span class="pill"><span class="dot"></span><span id="accSessionT">Session active</span></span></div>
+    <div class="bar"><h1 id="accT">Compte</h1></div>
     <div class="grid2">
       <article class="card" style="display:flex;gap:20px;align-items:center">
-        <div id="fullSkin" style="background:var(--win-deep);border-radius:20px;padding:14px;flex:none"></div>
+        <div id="fullSkin" class="sk3d" style="background:var(--win-deep);border-radius:20px;padding:14px;flex:none"></div>
         <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
           <div class="me"><div class="avatar" style="width:56px;height:56px" id="accAvatar"></div><div><h2 id="accName"></h2><div class="mute xs">Profil Minecraft Java</div></div></div>
           <div class="mute small">UUID <code style="color:var(--ink);overflow-wrap:anywhere" id="accUuid"></code></div>
@@ -200,6 +200,7 @@
       <p class="mute small" id="wrOff" hidden></p>
       <div class="wardrobe" id="wardrobe"><div id="skinCards" style="display:contents"></div>
         <article class="card imp"><h3>+ Importer un skin</h3>
+          <div class="sk3d imp3d" id="impPrev" hidden></div>
           <label class="drop" id="drop"><input type="file" id="skinFile" accept="image/png">
             <svg class="i" style="width:28px;height:28px;color:var(--coral2)"><use href="#i-down"/></svg>
             <div style="font-weight:700;margin-top:6px">Glisse un PNG 64×64 ici</div><div class="xs mute" id="dropMsg">ou clique pour parcourir</div></label>
