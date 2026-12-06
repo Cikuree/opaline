@@ -1530,8 +1530,16 @@ file = "mods/GeneticEditor-NeoForge-0.6.2.jar"
 hash = "fdc202003470f30c110226c080cdd8268a3bbd62051d30fbe94ff3b62fb193bc"
 
 [[files]]
+file = "mods/alltheleaks-1.1.16-1.21.1-neoforge.jar"
+hash = "05dea4e7a7ca3c6e11804adc79cee3534eb3f2ef1ea49bbf9afb839227e3bba5"
+
+[[files]]
 file = "mods/berksforge-1.0.0.jar"
 hash = "90418ae1ce89c5152cf1e8055a03d8ca20e3b06bdf5d481c3e1789672e46f471"
+
+[[files]]
+file = "mods/cupboard-1.21.1-4.2.jar"
+hash = "5162922647fe07c7b9f446870915b57ddd0ae9dcf56b243611130fea30f2f77a"
 
 [[files]]
 file = "mods/fairtaming-1.0.1.jar"
@@ -1544,6 +1552,14 @@ hash = "a61de1b883ec9d6d652276f453e8e60b18bd315fef8c62f21d6545260d526587"
 [[files]]
 file = "mods/ftb-library-neoforge-2101.1.40.jar"
 hash = "d97d8ae91b5049406f1bac5634ecbceafe7ff0f00e850047792deef4aec05d50"
+
+[[files]]
+file = "mods/gpumemleakfix-1.21-1.8.jar"
+hash = "4bd0682e26b8d4ba78442ce8d969fc7fa3cac2c21fc600de34a54b2ff7814931"
+
+[[files]]
+file = "mods/memorysettings-1.21-6.0.jar"
+hash = "83721e70a8702b4389ca5d83daa5b30f55797561ee30d788cec2987b7ce3e042"
 
 [[files]]
 file = "mods/morealbinos-1.0.8.jar"
