@@ -8,3 +8,4 @@ host = "home-server"
 port = 25565
 motd = "survie_hmar"
 statsPort = 0
+map = "http://home-server:8100"
